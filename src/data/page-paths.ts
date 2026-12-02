@@ -3,6 +3,7 @@ import type { Localized } from "@/lib/localized";
 // Relative, not "@/": next.config.ts imports this file, and the alias
 // isn't resolved there.
 import { servicePathIn } from "./service-slugs";
+import { guidePathIn } from "./guide-slugs";
 
 // Pages whose address is translated, like the service pages: French words
 // in French addresses. Each one is a folder per language under app/[locale]/
@@ -15,5 +16,5 @@ export const PROCESS_PATH = { en: "/how-i-work", fr: "/ma-methode" } satisfies L
 // pages, or null for every other page (whose path is the same in both).
 export function translatedPathIn(path: string, from: Locale, to: Locale) {
   if (path === PROCESS_PATH[from]) return PROCESS_PATH[to];
-  return servicePathIn(path, from, to);
+  return servicePathIn(path, from, to) ?? guidePathIn(path, from, to);
 }

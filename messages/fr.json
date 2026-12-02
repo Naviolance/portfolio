@@ -271,6 +271,7 @@
     "pricing": "Tarifs",
     "process": "Ma méthode",
     "faq": "FAQ",
+    "guides": "Guides",
     "cv": "CV",
     "remote": "partout en Afrique et dans le monde",
     "updated": "Mis à jour le {date}",
@@ -400,5 +401,22 @@
     "text": "Ce site utilise des données analytiques (Google Analytics) pour voir quelles pages sont utiles. Elles ne sont collectées que si vous acceptez. Aucune publicité, et rien n'est vendu.",
     "accept": "Accepter",
     "refuse": "Refuser"
+  },
+  "guides": {
+    "title": "Guides : les sites web au Cameroun",
+    "metaDescription": "Des réponses claires aux questions que se posent les entreprises au Cameroun avant de créer un site : prix, délais, ce qu'il faut vérifier avant de payer.",
+    "eyebrow": "Guides",
+    "heading": "Guides",
+    "intro": "Des réponses claires aux questions que se posent les entreprises avant de créer un site : combien ça coûte, combien de temps ça prend, et ce qu'il faut vérifier avant de payer.",
+    "readMinutes": "{n} min de lecture",
+    "read": "Lire le guide",
+    "all": "Tous les guides",
+    "byline": "Par {name} · mis à jour le {date}",
+    "shortAnswer": "La réponse courte",
+    "ctaTitle": "Un prix exact pour votre projet",
+    "ctaText": "Dites-moi sur WhatsApp ce que votre site doit faire. Vous recevez un devis écrit, avec le prix et le délai, avant de payer quoi que ce soit.",
+    "ctaButton": "Demander un devis sur WhatsApp",
+    "whatsapp": "Bonjour Priestly, j'ai lu votre guide « {title} » et je voudrais un devis pour mon site.",
+    "allPrices": "Tous les tarifs"
   }
 }
