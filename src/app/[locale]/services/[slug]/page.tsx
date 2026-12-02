@@ -199,7 +199,7 @@ export default async function ServicePage(props: PageProps<"/[locale]/services/[
         {service.id === "seo" && <TestSiteForm email={site.email} />}
 
         <section className="mt-14">
-          <Eyebrow as="h2">{t("includesTitle")}</Eyebrow>
+          <Eyebrow as="h2">{page.titles?.includes?.[locale] ?? t("includesTitle")}</Eyebrow>
           <ul className="mt-4 grid grid-cols-1 gap-x-7 gap-y-2.5 sm:grid-cols-2">
             {page.includes.map((item) => (
               <li key={item.en} className="flex gap-2.5 text-[15.5px] text-ink">
@@ -212,8 +212,22 @@ export default async function ServicePage(props: PageProps<"/[locale]/services/[
           </ul>
         </section>
 
+        {page.forWhom && (
+          <section className="mt-14">
+            <Eyebrow as="h2">{page.forWhom.title[locale]}</Eyebrow>
+            <ul className="mt-4 grid grid-cols-1 hairline-grid sm:grid-cols-2 lg:grid-cols-3">
+              {page.forWhom.items.map((item) => (
+                <li key={item.label.en} className="bg-paper p-5">
+                  <h3 className="font-semibold text-ink">{item.label[locale]}</h3>
+                  <p className="mt-1.5 text-sm text-ink-soft">{item.text[locale]}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         <section className="mt-14">
-          <Eyebrow as="h2">{t("optionsTitle")}</Eyebrow>
+          <Eyebrow as="h2">{page.titles?.options?.[locale] ?? t("optionsTitle")}</Eyebrow>
           <ul className={`mt-4 grid grid-cols-1 hairline-grid ${page.options.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
             {page.options.map(({ tier: id, timeline }) => {
               const tier = getTier(id);
@@ -233,10 +247,21 @@ export default async function ServicePage(props: PageProps<"/[locale]/services/[
               );
             })}
           </ul>
+          {page.priceFactors && (
+            <div className="mt-6">
+              <h3 className="font-semibold text-ink">{page.priceFactors.title[locale]}</h3>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-[15px] text-ink-soft">
+                {page.priceFactors.items.map((item) => (
+                  <li key={item.en}>{item[locale]}</li>
+                ))}
+              </ul>
+              <p className="mt-3 text-[15px] text-ink">{page.priceFactors.note[locale]}</p>
+            </div>
+          )}
         </section>
 
         <section className="mt-14">
-          <Eyebrow as="h2">{page.proof.pairs ? t("beforeAfterTitle") : t("proofTitle")}</Eyebrow>
+          <Eyebrow as="h2">{page.proof.pairs ? t("beforeAfterTitle") : (page.titles?.proof?.[locale] ?? t("proofTitle"))}</Eyebrow>
           {/* Redesign: before and after side by side, one pair per screen. */}
           {page.proof.pairs && (
             <div className="mt-4 space-y-6">
@@ -296,7 +321,7 @@ export default async function ServicePage(props: PageProps<"/[locale]/services/[
 
         <section className="mt-14">
           <Eyebrow as="h2" className="mb-2">
-            {t("faqTitle")}
+            {page.titles?.faq?.[locale] ?? t("faqTitle")}
           </Eyebrow>
           <div>
             {questions.map((q) => (
