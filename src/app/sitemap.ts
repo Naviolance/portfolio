@@ -5,6 +5,7 @@ import { projects } from "@/data/projects";
 import { updated } from "@/data/dates";
 import { services } from "@/data/services";
 import { PROCESS_PATH } from "@/data/page-paths";
+import { guides } from "@/data/guides";
 
 // Every page, in every language. Each entry also lists its translations
 // (alternates.languages): the sitemap form of hreflang, telling Google the
@@ -21,6 +22,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       path: `/projects/${project.slug}`,
       priority: 0.8,
       date: updated.projects[project.slug] ?? updated.home,
+    })),
+    { path: "/guides", priority: 0.6, date: updated.guidesList },
+    ...guides.map((guide) => ({
+      path: { en: `/guides/${guide.slug.en}`, fr: `/guides/${guide.slug.fr}` },
+      priority: 0.7,
+      date: updated.guides[guide.id] ?? guide.published,
     })),
     ...services.map((service) => ({
       path: { en: `/services/${service.slug.en}`, fr: `/services/${service.slug.fr}` },

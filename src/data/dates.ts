@@ -18,6 +18,10 @@ export const updated = {
     "car-rental": "2026-11-05",
     "seo-audit-tool": "2026-11-05",
   } as Record<string, string>,
+  guidesList: "2026-12-02",
+  guides: {
+    "website-cost": "2026-12-02",
+  } as Record<string, string>,
 };
 
 // The same dates for structured data (JSON-LD). Google wants a full date and

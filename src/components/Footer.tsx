@@ -94,6 +94,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/guides" className={link}>
+                  {t("guides")}
+                </Link>
+              </li>
+              <li>
                 <Link href="/cv" className={link}>
                   {t("cv")}
                 </Link>

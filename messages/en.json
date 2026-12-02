@@ -271,6 +271,7 @@
     "pricing": "Pricing",
     "process": "How I work",
     "faq": "FAQ",
+    "guides": "Guides",
     "cv": "CV",
     "remote": "across Africa and worldwide",
     "updated": "Updated {date}",
@@ -400,5 +401,22 @@
     "text": "This site uses analytics data (Google Analytics) to see which pages are useful. It's only collected if you accept. No ads, and nothing is sold.",
     "accept": "Accept",
     "refuse": "Refuse"
+  },
+  "guides": {
+    "title": "Guides: websites in Cameroon",
+    "metaDescription": "Plain answers to the questions businesses in Cameroon ask before getting a website: prices, timelines, what to check before paying.",
+    "eyebrow": "Guides",
+    "heading": "Guides",
+    "intro": "Plain answers to the questions businesses ask before getting a website: what it costs, how long it takes, and what to check before paying.",
+    "readMinutes": "{n} min read",
+    "read": "Read the guide",
+    "all": "All guides",
+    "byline": "By {name} · updated {date}",
+    "shortAnswer": "The short answer",
+    "ctaTitle": "An exact price for your project",
+    "ctaText": "Tell me on WhatsApp what your site needs to do. You get a written quote, with the price and the timeline, before you pay anything.",
+    "ctaButton": "Ask for a quote on WhatsApp",
+    "whatsapp": "Hi Priestly, I read your guide \"{title}\" and I'd like a quote for my website.",
+    "allPrices": "All prices"
   }
 }
