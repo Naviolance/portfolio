@@ -63,6 +63,14 @@ export type ServicePage = {
   card: { items: Localized<string[]>; shot?: string; before?: string };
   // FAQ entries (data/faq.ts ids) shown as answer previews.
   faqIds: string[];
+  // Optional, page by page: section headings that say what the section is
+  // about ("Prix d'un site vitrine au Cameroun") instead of the generic
+  // label ("Options et prix"). Clients' searches match these words.
+  titles?: Partial<Record<"includes" | "options" | "proof" | "faq", Localized>>;
+  // Optional "who it's for": kinds of businesses and what their site needs.
+  forWhom?: { title: Localized; items: { label: Localized; text: Localized }[] };
+  // Optional, under the prices: what moves a quote within the range.
+  priceFactors?: { title: Localized; items: Localized[]; note: Localized };
   // The main button's label, and its pre-typed WhatsApp message.
   cta: Localized;
   whatsapp: Localized;
@@ -72,7 +80,7 @@ const ONCE_CONTENT: Localized = { en: "once I have your content", fr: "une fois 
 
 export const servicePages: Record<ServiceId, ServicePage> = withFrenchSpacing({
   "business-websites": {
-    heading: { en: "Business websites in Douala, Cameroon", fr: "Création de site vitrine à Douala" },
+    heading: { en: "Business websites in Douala, Cameroon", fr: "Création de site web vitrine à Douala" },
     lead: {
       en: "I build showcase websites that present your business: your services, photos, contact details and a map. Fast, easy to use on a phone and ready for Google. 150K to 350K FCFA, online in 1 to 2 weeks.",
       fr: "Je crée des sites vitrines qui présentent votre activité : vos services, vos photos, vos contacts et une carte. Rapides, faciles à utiliser sur téléphone et prêts pour Google. De 150K à 350K FCFA, en ligne en 1 à 2 semaines.",
@@ -108,7 +116,55 @@ export const servicePages: Record<ServiceId, ServicePage> = withFrenchSpacing({
       host: "theastuteink.com",
     },
     card: { items: { en: ["Fast on phones", "Ready for Google", "Yours to keep"], fr: ["Rapide sur mobile", "Prêt pour Google", "Bien à vous"] } },
-    faqIds: ["showcase-website", "what-to-provide", "cost-after-launch"],
+    faqIds: ["showcase-website", "timeline", "what-to-provide", "cost-after-launch", "show-up-on-google"],
+    titles: {
+      includes: { en: "What your business website includes", fr: "Ce que comprend votre site vitrine" },
+      options: { en: "Business website prices in Cameroon", fr: "Prix d'un site vitrine au Cameroun" },
+      proof: { en: "A site I built", fr: "Un site que j'ai réalisé" },
+      faq: { en: "Questions about business websites", fr: "Questions sur la création de site vitrine" },
+    },
+    forWhom: {
+      title: { en: "Who it's for", fr: "Pour quelles entreprises ?" },
+      items: [
+        {
+          label: { en: "Restaurants and hotels", fr: "Restaurants et hôtels" },
+          text: { en: "Your menu or rooms, photos, opening hours, and bookings by WhatsApp.", fr: "Votre menu ou vos chambres, des photos, vos horaires, et les réservations par WhatsApp." },
+        },
+        {
+          label: { en: "Professional offices", fr: "Cabinets et professions libérales" },
+          text: { en: "Lawyers, doctors, accountants: your services, your team and an easy way to reach you.", fr: "Avocats, médecins, comptables : vos services, votre équipe et un moyen simple de vous joindre." },
+        },
+        {
+          label: { en: "Schools and training centres", fr: "Écoles et centres de formation" },
+          text: { en: "Your courses, how to enrol, your fees and your contact details.", fr: "Vos formations, comment s'inscrire, vos frais et vos contacts." },
+        },
+        {
+          label: { en: "Shops and craftspeople", fr: "Commerces et artisans" },
+          text: { en: "What you sell or make, where to find you on a map, and a WhatsApp button.", fr: "Ce que vous vendez ou fabriquez, où vous trouver sur une carte, et un bouton WhatsApp." },
+        },
+        {
+          label: { en: "Associations and NGOs", fr: "Associations et ONG" },
+          text: { en: "Your mission, your projects, your team and how to support you.", fr: "Votre mission, vos actions, votre équipe et comment vous soutenir." },
+        },
+        {
+          label: { en: "Media and publishers", fr: "Médias et éditeurs" },
+          text: { en: "Articles and news you publish yourself, like The Astute Ink.", fr: "Des articles et des actualités que vous publiez vous-même, comme The Astute Ink." },
+        },
+      ],
+    },
+    priceFactors: {
+      title: { en: "What changes the price", fr: "Ce qui fait varier le prix" },
+      items: [
+        { en: "How many pages your site has", fr: "Le nombre de pages de votre site" },
+        { en: "One language, or both French and English", fr: "Une langue, ou le français et l'anglais" },
+        { en: "Whether you send the texts, or I write them with you", fr: "Si vous fournissez les textes, ou si je les rédige avec vous" },
+        { en: "Extras like a photo gallery, a contact form or a news section", fr: "Les éléments en plus : galerie photo, formulaire de contact, rubrique d'actualités" },
+      ],
+      note: {
+        en: "You get the exact price in a written quote before you pay anything. After launch, you only pay your domain name and hosting, directly and in your name.",
+        fr: "Vous recevez le prix exact dans un devis écrit avant de payer quoi que ce soit. Après la mise en ligne, vous ne payez que votre nom de domaine et votre hébergement, directement et à votre nom.",
+      },
+    },
     cta: { en: "Talk about my website ↗", fr: "Parler de mon site ↗" },
     whatsapp: {
       en: "Hi Priestly, I saw your business websites page and I'd like a website for my business.",
