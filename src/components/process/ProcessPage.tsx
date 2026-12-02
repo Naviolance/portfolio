@@ -194,7 +194,7 @@ export async function ProcessPage({ params }: Props) {
                     <p className="mt-0.5 text-ink-soft lg:mt-0">{L(step.me)}</p>
                   </div>
                   <div
-                    className="step-stub mt-4 mb-7 border-t-2 border-dashed border-accent bg-panel px-4 py-3 lg:my-0 lg:border-t-0 lg:border-l-2 lg:px-5 lg:py-7"
+                    className="step-stub mt-4 mb-7 border-t-2 border-dashed border-accent bg-panel px-4 py-3 lg:my-0 lg:px-5 lg:py-7"
                     style={onStep(i)}
                   >
                     <p className={cx("text-label lg:sr-only", mono)}>{L(P.labels.get)}</p>

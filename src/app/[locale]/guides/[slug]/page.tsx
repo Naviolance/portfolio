@@ -138,7 +138,7 @@ export default async function GuidePage(props: PageProps<"/[locale]/guides/[slug
       </p>
 
       {/* The answer first, for readers in a hurry. */}
-      <div className="mt-8 border-l-2 border-accent bg-panel px-5 py-5 sm:px-6">
+      <div className="mt-8 border border-line bg-panel px-5 py-5 sm:px-6">
         <Eyebrow>{t("shortAnswer")}</Eyebrow>
         <p className="mt-2 text-[17px] leading-relaxed text-ink">{guide.answer[locale]}</p>
       </div>
